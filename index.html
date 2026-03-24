@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Love ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #ff9a9e, #fad0c4);
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* Falling Roses */
+.rose {
+    position: fixed;
+    top: -10px;
+    color: red;
+    font-size: 24px;
+    animation: fall linear infinite;
+}
+@keyframes fall {
+    to { transform: translateY(110vh); }
+}
+
+/* Title */
+h1 {
+    color: white;
+    margin-top: 20px;
+    animation: fadeIn 2s;
+}
+
+/* Heart Gallery */
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.heart {
+    width: 220px;
+    height: 220px;
+    clip-path: path("M110 200 L20 90 A50 50 0 0 1 110 60 A50 50 0 0 1 200 90 Z");
+    overflow: hidden;
+    box-shadow: 0 0 20px red;
+    animation: float 4s ease-in-out infinite;
+}
+
+.heart img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+/* Slideshow */
+.slideshow img {
+    width: 300px;
+    border-radius: 20px;
+    margin-top: 30px;
+    box-shadow: 0 0 20px black;
+}
+
+/* Love Message */
+.message {
+    width: 80%;
+    margin: auto;
+    margin-top: 30px;
+    font-size: 20px;
+    color: white;
+    background: rgba(0,0,0,0.3);
+    padding: 20px;
+    border-radius: 15px;
+    animation: fadeIn 3s;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<h1>❤️ For My Beautiful Love ❤️</h1>
+
+<!-- Heart Image Gallery -->
+<div class="gallery">
+    <div class="heart"><img src="img1.jpg"></div>
+    <div class="heart"><img src="img2.jpg"></div>
+    <div class="heart"><img src="img3.jpg"></div>
+    <div class="heart"><img src="img4.jpg"></div>
+    <div class="heart"><img src="img5.jpg"></div>
+</div>
+
+<!-- Slideshow -->
+<div class="slideshow">
+    <img id="slide" src="img1.jpg">
+</div>
+
+<!-- Love Message -->
+<div class="message">
+My love,  
+From the day you came into my life, everything became beautiful.  
+Your smile is my favorite sunrise, your voice is my favorite song,  
+and your presence is my favorite place.  
+
+I don’t know what I did to deserve someone as beautiful, kind, and loving as you,  
+but I promise I will love you, respect you, and stand beside you in every situation of life.  
+
+You are not just my girlfriend,  
+You are my peace, my happiness, my strength, my home.  
+
+If I had to choose again,  
+I would choose you in every lifetime, in every world, in every universe.  
+
+I love you more than words can ever explain. ❤️
+</div>
+
+<script>
+// Falling Roses
+function createRose() {
+    const rose = document.createElement("div");
+    rose.classList.add("rose");
+    rose.innerHTML = "🌹";
+    rose.style.left = Math.random() * window.innerWidth + "px";
+    rose.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(rose);
+
+    setTimeout(() => {
+        rose.remove();
+    }, 5000);
+}
+setInterval(createRose, 300);
+
+// Slideshow
+let images = ["img1.jpg","img2.jpg","img3.jpg","img4.jpg","img5.jpg"];
+let i = 0;
+
+setInterval(function(){
+    i++;
+    if(i >= images.length) i = 0;
+    document.getElementById("slide").src = images[i];
+}, 2000);
+</script>
+
+</body>
+</html>
